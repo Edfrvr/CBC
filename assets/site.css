@@ -232,8 +232,9 @@ a { color: inherit; }
 .how, .last, .ends-row { max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
 .how h2 { font-size: 2.3rem; font-weight: 850; }
 /* A string runs through the three pictures */
-.steps { margin-top: 24px; display: grid; gap: 30px; background: linear-gradient(#141414 0 0) 55px 60px / 2.5px calc(100% - 120px) no-repeat; }
-.steps li { display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: center; }
+.steps { margin-top: 24px; display: grid; gap: 30px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 46px; top: 60px; bottom: 70px; width: 20px; background: url("/assets/string-down.svg") 0 0 / 20px 46px repeat-y; }
+.steps li { position: relative; display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: center; }
 .steps svg { display: block; overflow: visible; width: 112px; background: radial-gradient(closest-side, #fff 88%, transparent); }
 .steps .at { font-weight: 700; color: var(--wall-soft); }
 .steps h3 { font-size: 1.5rem; font-weight: 850; margin: 1px 0 5px; }
@@ -241,13 +242,13 @@ a { color: inherit; }
 .last { margin-top: 64px; }
 .last .count { font-size: clamp(2.5rem, 12.4vw, 6.4rem); font-weight: 900; line-height: .92; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; text-wrap: balance; }
 .last p + p { font-size: 1.35rem; font-weight: 600; margin: 8px 0 20px; }
-.ends-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; margin-top: 56px; }
+.ends-row { display: grid; gap: 22px 80px; margin-top: 68px; }
 .ends-row p { line-height: 1.3; }
-.ends-row b { font-weight: 800; }
-.ends-row ul { display: flex; gap: 0 24px; }
-.ends-row a { display: inline-block; padding: 11px 0; font-weight: 700; text-decoration: none; }
-.ends-row a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-.scene { position: relative; overflow: clip; margin-top: 18px; padding-top: 104px; background: url("/assets/skyline.svg") 50% 0 / auto 170px no-repeat; }
+.ends-row .bye { font-size: 2.3rem; font-weight: 850; line-height: 1; letter-spacing: -0.015em; margin-bottom: 10px; max-width: 11ch; }
+.ends-row a { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 2px solid #141414; font-size: 1.25rem; font-weight: 750; text-decoration: none; }
+.ends-row a svg { width: 24px; transition: transform .2s; }
+.ends-row a:hover svg { transform: translateX(5px); }
+.scene { position: relative; overflow: clip; margin-top: 34px; padding-top: 104px; background: url("/assets/skyline.svg") 50% 0 / auto 170px no-repeat; }
 .scene svg { display: block; width: 100%; max-width: 1240px; margin: auto; }
 .scene text { font: 1000 150px "Afacad Flux", sans-serif; }
 
@@ -277,10 +278,13 @@ a { color: inherit; }
   .how h2 { font-size: 3rem; }
   .sheet.wide { max-width: 1240px; }
   .projects { grid-template-columns: repeat(4, 1fr); }
-  .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 30px; background: linear-gradient(#141414 0 0) 90px 84px / calc(66.7% - 20px) 2.5px no-repeat; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 30px; }
+  .steps::before { left: 90px; right: calc(33.3% - 60px); top: 74px; bottom: auto; width: auto; height: 20px; background: url("/assets/string-across.svg") 0 0 / 110px 20px repeat-x; }
   .steps li { grid-template-columns: 1fr; gap: 14px; align-content: start; }
   .steps svg { width: 172px; }
   .last { margin-top: 96px; }
+  .ends-row { grid-template-columns: 1fr 1fr; align-items: end; margin-top: 96px; }
+  .ends-row .bye { font-size: 3.4rem; }
   .scene { padding-top: 190px; background-size: auto 260px; }
   .scene svg { margin-bottom: -13%; }
 }
@@ -356,7 +360,7 @@ a { color: inherit; }
 .project button { margin-top: 12px; min-height: 46px; padding: 0 18px; border: 2px solid currentColor; border-radius: 6px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .project button[aria-pressed="true"] { background: #141414; color: #fff; }
 .lawn.small { padding-top: 0; }
-.lawn.small .ends-row { margin-top: 26px; }
+.lawn.small .ends-row { margin-top: 40px; }
 
 /* A challenge: you have stepped inside the open window */
 .challenge { --sky-ink: #141414; --wall-ink: #141414; --wall-soft: #545454; background: #fff; color: #141414; }
