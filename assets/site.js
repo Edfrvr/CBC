@@ -155,16 +155,33 @@ document.querySelectorAll("[data-cheer]").forEach(b => b.addEventListener("click
   b.textContent = on ? "Cheered" : "Cheer";
 }));
 
-// Christmas sprinkles on the home page, using canvas-confetti's snow recipe with Christmas shapes.
-// They fall for 15 seconds when the page opens and again at the footer, so the middle stays easy to read.
-// --holiday: 0 in site.css turns them off, and they never run for people who ask for less motion.
+// Christmas on the home page: Santa's sleigh drops presents and snow settles on the windows (snow-drift),
+// while trees, stars, gifts and bells fall for 15 seconds at the top and again at the footer (canvas-confetti).
+// --holiday: 0 in site.css turns it all off. It never runs for people who ask for less motion or are saving data.
 const footer = document.querySelector("footer");
 if (document.querySelector(".sky") && footer
   && getComputedStyle(document.documentElement).getPropertyValue("--holiday").trim() === "1"
-  && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const script = document.createElement("script");
-  script.src = "/assets/confetti.js";
-  script.onload = () => {
+  && !matchMedia("(prefers-reduced-motion: reduce)").matches
+  && !navigator.connection?.saveData) {
+  const load = src => new Promise((done, fail) => {
+    document.head.append(Object.assign(document.createElement("script"), { src, onload: done, onerror: fail }));
+  });
+  const phone = innerWidth < 700;
+  let paused = false, snow, sprinkle = () => {}, clear = () => {};
+
+  load("/assets/snow-drift.js").then(() => {
+    snow = document.createElement("snow-drift");
+    const settings = {
+      surfaces: ".pane, .sky .btn, .last .btn", controls: "false", floor: "false", "z-index": "4",
+      mode: paused ? "off" : "light", santa: "on", "santa-elves": "1", "santa-scale": phone ? "0.8" : "1.1"
+    };
+    for (const name in settings) snow.setAttribute(name, settings[name]);
+    document.body.append(snow);
+    snow.seedDrifts(0.5);
+    setTimeout(() => paused || snow.flySanta({ wake: true }), 1500);
+  }).catch(() => {});
+
+  load("/assets/confetti.js").then(() => {
     if (!window.OffscreenCanvas) return; // Older browsers can't draw the shapes.
     const canvas = document.createElement("canvas");
     canvas.className = "sprinkles";
@@ -177,10 +194,12 @@ if (document.querySelector(".sky") && footer
     const drop = confetti.create(canvas);
     const random = (min, max) => Math.random() * (max - min) + min;
     const size = 2.8 * density;
-    const shapes = ["❄️", "🎄", "⭐", "🎁", "🔔"].map(text => confetti.shapeFromText({ text, scalar: size }));
-    const gap = innerWidth < 700 ? 260 : 120;
+    const shapes = ["🎄", "⭐", "🎁", "🔔"].map(text => confetti.shapeFromText({ text, scalar: size }));
+    const gap = phone ? 400 : 180;
     let until = 0, last = 0, falling = false;
     const frame = now => {
+      falling = !paused && now < until;
+      if (!falling) return;
       if (now - last > gap) {
         last = now;
         drop({
@@ -189,15 +208,25 @@ if (document.querySelector(".sky") && footer
           gravity: random(0.4, 0.6) * density, drift: random(-0.4, 0.4) * density, scalar: random(0.6, 1) * size
         });
       }
-      falling = now < until;
-      if (falling) requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
     };
-    const sprinkle = () => {
+    sprinkle = () => {
+      if (paused) return;
       until = performance.now() + 15000;
       if (!falling) { falling = true; requestAnimationFrame(frame); }
     };
+    clear = () => drop.reset();
     sprinkle();
     new IntersectionObserver(([x]) => x.isIntersecting && sprinkle()).observe(footer);
-  };
-  document.head.append(script);
+  }).catch(() => {});
+
+  // Anything that keeps moving needs a way to stop it.
+  const button = Object.assign(document.createElement("button"), { type: "button", className: "pause", textContent: "Pause the snow" });
+  button.addEventListener("click", () => {
+    paused = !paused;
+    button.textContent = paused ? "Let it snow" : "Pause the snow";
+    if (snow) snow.mode = paused ? "off" : "light";
+    paused ? clear() : sprinkle();
+  });
+  footer.querySelector(".bye + p").after(button);
 }
