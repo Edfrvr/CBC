@@ -6,6 +6,7 @@ A redesign prototype for the Claude Builders Club Holiday Challenge at the Unive
 - `sign-up.html`, `sign-in.html`: join and sign in.
 - `challenges/1.html`: the brief and the entry form.
 - `challenges.html`, `rankings.html`, `community.html`: the list, the leaderboard and shared entries. Sample scores and example entries are labelled as such.
+- `assets/skyline.svg`: the library tower and palms behind the big CBC in the footer.
 - `assets/site.js`: countdown, forms and rankings.
 
 Pages are white, with black type and line work. Claude orange (`#d97757`) is for the CBC sign and whatever is open now. The UG balloon is University of Ghana blue and gold.
