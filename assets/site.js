@@ -61,15 +61,33 @@ if (enter) {
 // The entry form
 const entry = document.querySelector("[data-entry]");
 if (entry) {
-  const [file, link, about] = ["#file", "#link", "#about"].map(s => entry.querySelector(s));
+  const [file, link] = ["#file", "#link"].map(s => entry.querySelector(s));
+  const parts = [...entry.querySelectorAll("[data-part]")];
   const error = entry.querySelector(".error"), done = document.querySelector(".done");
   const preview = entry.querySelector(".drop img"), title = document.querySelector("#entry-title");
   const dock = document.querySelector(".dock"), section = document.querySelector(".entry");
 
-  const count = () => { entry.querySelector("#count").textContent = `${1000 - about.value.length} characters left`; };
-  about.addEventListener("input", count);
   const saved = JSON.parse(sessionStorage.getItem("entered"));
-  if (saved) { link.value = saved.link; about.value = saved.about; count(); }
+  if (saved) [link, ...parts].forEach(i => { i.value = saved[i.id] || ""; });
+
+  // The three answers share the 1000 characters the club allows for a description.
+  const spare = () => 1000 - parts.map(p => p.value.trim()).filter(Boolean).join("\n\n").length;
+  const goodLink = url => url.startsWith("https://") && URL.canParse(url);
+
+  // The checklist ticks itself off as the form fills up.
+  function check() {
+    const ready = { work: Boolean(file.files[0]) || goodLink(link.value.trim()) };
+    parts.forEach(p => { ready[p.id] = Boolean(p.value.trim()); });
+    entry.querySelectorAll("[data-check]").forEach(li => li.classList.toggle("ok", ready[li.dataset.check]));
+    const n = Object.values(ready).filter(Boolean).length;
+    entry.querySelector("[data-ready]").textContent = n === 4 ? "Ready to submit" : `${n} of 4 ready`;
+    const left = spare();
+    entry.querySelector("#count").textContent = left < 0 ? `${-left} characters over the limit` : `${left} characters left across all three`;
+  }
+  entry.addEventListener("input", check);
+  file.addEventListener("change", check);
+  check();
+
   file.addEventListener("change", () => {
     const f = file.files[0];
     if (preview.src) URL.revokeObjectURL(preview.src);
@@ -82,16 +100,18 @@ if (entry) {
     const f = file.files[0], url = link.value.trim();
     if (!f && !url) return [file, "Add a file or a link first."];
     if (f && f.size > 10 * 1024 * 1024) return [file, "That file is over 10 MB. Choose a smaller one."];
-    if (url && !(url.startsWith("https://") && URL.canParse(url))) return [link, "The link must be a full address that starts with https://."];
-    if (!about.value.trim()) return [about, "Add a description so the executives can follow your reasoning."];
+    if (url && !goodLink(url)) return [link, "The link must be a full address that starts with https://."];
+    const blank = parts.find(p => !p.value.trim());
+    if (blank) return [blank, `Still to fill in: ${blank.labels[0].textContent.toLowerCase().replace("claude", "Claude")}.`];
+    if (spare() < 0) return [parts[2], `Your three answers are ${-spare()} characters over the limit.`];
   }
   entry.addEventListener("submit", e => {
     e.preventDefault();
-    [file, link, about].forEach(i => i.removeAttribute("aria-invalid"));
+    [file, link, ...parts].forEach(i => i.removeAttribute("aria-invalid"));
     const p = problem();
     error.hidden = !p;
     if (p) { error.textContent = p[1]; p[0].setAttribute("aria-invalid", "true"); p[0].focus(); return; }
-    sessionStorage.setItem("entered", JSON.stringify({ link: link.value, about: about.value }));
+    sessionStorage.setItem("entered", JSON.stringify(Object.fromEntries([link, ...parts].map(i => [i.id, i.value]))));
     entry.hidden = true; done.hidden = false; title.focus();
   });
   document.querySelector("[data-edit]").addEventListener("click", () => {
@@ -122,3 +142,10 @@ if (board) {
     document.querySelector("[data-empty]").hidden = show;
   }));
 }
+
+// Community: cheer an entry on.
+document.querySelectorAll("[data-cheer]").forEach(b => b.addEventListener("click", () => {
+  const on = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", on);
+  b.textContent = on ? "Cheered" : "Cheer";
+}));

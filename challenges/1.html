@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Challenge 1: Make It Fit</title>
 <meta name="description" content="Redesign the CBC Holiday Challenge site. Read the brief and submit your entry.">
-<meta name="theme-color" content="#a9d3ea">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -62,11 +62,18 @@
         <p class="hint">PNG, JPG, WEBP, PDF, DOCX or PPTX, up to 10 MB. Showing more than one page? Put them in one image or PDF.</p>
       </div>
       <div class="field"><label for="link">Link</label><input id="link" type="url" inputmode="url" autocapitalize="none" placeholder="https://"></div>
-      <div class="field">
-        <label for="about">Description</label>
-        <ol class="hint asks" id="asks"><li>Who you designed for, and what you changed.</li><li>Your biggest design decision, and why.</li><li>How you used Claude.</li></ol>
-        <textarea id="about" rows="7" maxlength="1000" aria-describedby="asks count"></textarea>
-        <p class="hint" id="count">1000 characters left</p>
+      <div class="field"><label for="who">Who you designed for, and what you changed</label><textarea id="who" rows="3" data-part></textarea></div>
+      <div class="field"><label for="why">Your biggest design decision, and why</label><textarea id="why" rows="3" data-part></textarea></div>
+      <div class="field"><label for="how">How you used Claude</label><textarea id="how" rows="3" data-part aria-describedby="count"></textarea>
+        <p class="hint" id="count">1000 characters left across all three</p></div>
+      <div class="checks">
+        <h3 data-ready>0 of 4 ready</h3>
+        <ul>
+          <li data-check="work"><label for="file">A file or a link</label></li>
+          <li data-check="who"><label for="who">Who it’s for and what changed</label></li>
+          <li data-check="why"><label for="why">Your biggest decision</label></li>
+          <li data-check="how"><label for="how">How you used Claude</label></li>
+        </ul>
       </div>
       <p class="error" role="alert" hidden></p>
       <button class="btn" type="submit">Submit entry</button>

@@ -5,8 +5,10 @@ A redesign prototype for the Claude Builders Club Holiday Challenge at the Unive
 - `index.html`: home. A hall with six shuttered windows, one per challenge. Today's is open.
 - `sign-up.html`, `sign-in.html`: join and sign in.
 - `challenges/1.html`: the brief and the entry form.
-- `challenges.html`, `rankings.html`, `community.html`: the list, the leaderboard and shared entries. Rankings can be previewed with labelled sample scores.
+- `challenges.html`, `rankings.html`, `community.html`: the list, the leaderboard and shared entries. Sample scores and example entries are labelled as such.
 - `assets/site.js`: countdown, forms and rankings.
+
+The palette is white, black and Claude orange (`#d97757`). Orange only ever means "open now".
 
 Add `?sky=day` or `?sky=night` to any address to preview the daytime or after-dark look. Otherwise it follows the time in Ghana.
 
