@@ -9,6 +9,7 @@
 
 :root {
   --ink: #141414;
+  --bar: #e4e4e4;
   --sky: #ffffff;
   --sky-ink: #141414;
   --wall: #ffffff;
@@ -66,8 +67,8 @@ a { color: inherit; }
 /* Header */
 .top {
   display: flex; align-items: center; justify-content: space-between;
-  max-width: 1240px; margin: auto; padding: 0 var(--gutter); height: 60px;
-  color: var(--sky-ink);
+  padding-inline: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter))); height: 60px;
+  background: var(--bar); color: var(--sky-ink); border-bottom: 2px solid #141414;
 }
 .brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; letter-spacing: -0.01em; }
 .top nav { display: flex; gap: 26px; }
@@ -82,7 +83,7 @@ a { color: inherit; }
 .top [aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
 
 /* Sky */
-.sky { position: relative; max-width: 1240px; margin: auto; padding: 6px var(--gutter) 0; color: var(--sky-ink); }
+.sky { position: relative; max-width: 1240px; margin: auto; padding: 20px var(--gutter) 0; color: var(--sky-ink); }
 .sky h1 { font-size: clamp(1.7rem, 8.9vw, 2.9rem); font-weight: 850; line-height: .98; }
 .sky h1 span { display: block; }
 .sky .cta { display: none; }
@@ -176,7 +177,7 @@ a { color: inherit; }
 /* Short phones: give the roof up before the window */
 @media (max-width: 859px) and (max-height: 740px) {
   .top { height: 48px; }
-  .sky { padding-top: 0; }
+  .sky { padding-top: 12px; }
   .sign { width: 66%; margin-top: 8px; }
   .roof { height: 25px; }
   .wall { padding-top: 22px; }
@@ -204,7 +205,7 @@ a { color: inherit; }
   :root { --gutter: 40px; }
   .top { height: 76px; }
   .top .wide { display: inline; }
-  .sky { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 40px; padding-top: 10px; }
+  .sky { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 40px; padding-top: 34px; }
   .sky h1 { font-size: clamp(3.1rem, 5.1vw, 4.4rem); }
   .sky .cta { display: flex; gap: 12px; margin: 26px 0 34px; }
   .sign { width: 100%; max-width: 500px; margin: 0 0 0 auto; }
@@ -264,6 +265,7 @@ a { color: inherit; }
 .inner { min-height: 100svh; display: flex; flex-direction: column; }
 .inner .top { width: 100%; }
 .inner .roof { height: 43px; flex: none; }
+.inner .top, .auth .top { border-bottom: 0; }
 .inner .wall { flex: 1; padding-top: 38px; }
 .inner .wall::after { display: none; }
 .inner h1 { font-size: 2.6rem; font-weight: 880; }
@@ -305,7 +307,7 @@ a { color: inherit; }
 /* A challenge: you have stepped inside the open window */
 .challenge { --sky-ink: #141414; --wall-ink: #141414; --wall-soft: #545454; background: #fff; color: #141414; }
 .lit { background: var(--lit); color: #141414; border-bottom: 8px solid #141414; }
-.intro { max-width: 1240px; margin: auto; padding: 14px var(--gutter) 26px; }
+.intro { max-width: 1240px; margin: auto; padding: 22px var(--gutter) 26px; }
 .intro .which { font-weight: 700; }
 .intro h1 { font-size: clamp(2.9rem, 14vw, 5.6rem); font-weight: 900; line-height: .88; letter-spacing: -0.025em; margin: 6px 0 20px; }
 .intro .when { line-height: 1.25; }
