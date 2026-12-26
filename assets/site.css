@@ -9,6 +9,9 @@
 }
 
 :root {
+  /* Holiday switch: 1 hangs the garland under the top bar, 0 takes it down and closes the gap. */
+  --holiday: 1;
+
   --ink: #141414;
   --bar: #e4e4e4;
   --sky: #ffffff;
@@ -72,15 +75,15 @@ a { color: inherit; }
   background: var(--bar); color: var(--sky-ink); border-bottom: 2px solid #141414;
 }
 /* Holiday garland: palm fronds, paper stars and lights in Ghana's Christmas colours, hung from the bar.
-   Remove this block after the holidays and the page still works. */
+   Turned on and off by --holiday at the top of this file. */
 .top { position: relative; z-index: 3; }
 .top::before, .top::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 40px; pointer-events: none;
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(40px * var(--holiday)); pointer-events: none;
   background: url("/assets/garland.svg") 50% 0 / 240px 40px repeat-x;
 }
 .top::after { background-image: url("/assets/garland-glow.svg"); animation: twinkle 2.6s ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: .1; } to { opacity: 1; } }
-.inner .top, .auth .top { margin-bottom: 44px; }
+.inner .top, .auth .top { margin-bottom: calc(44px * var(--holiday)); }
 
 .brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; letter-spacing: -0.01em; }
 .top nav { display: flex; gap: 26px; }
@@ -95,7 +98,7 @@ a { color: inherit; }
 .top [aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
 
 /* Sky */
-.sky { position: relative; max-width: 1240px; margin: auto; padding: 46px var(--gutter) 0; color: var(--sky-ink); }
+.sky { position: relative; max-width: 1240px; margin: auto; padding: calc(20px + 26px * var(--holiday)) var(--gutter) 0; color: var(--sky-ink); }
 .sky h1 { font-size: clamp(1.7rem, 8.9vw, 2.9rem); font-weight: 850; line-height: .98; }
 .sky h1 span { display: block; }
 .sky .cta { display: none; }
@@ -214,7 +217,7 @@ a { color: inherit; }
 /* Short phones: give the roof up before the window */
 @media (max-width: 859px) and (max-height: 740px) {
   .top { height: 48px; }
-  .sky { padding-top: 38px; }
+  .sky { padding-top: calc(12px + 26px * var(--holiday)); }
   .sign { width: 66%; margin-top: 8px; }
   .roof { height: 25px; }
   .wall { padding-top: 22px; }
@@ -242,7 +245,7 @@ a { color: inherit; }
   :root { --gutter: 40px; }
   .top { height: 76px; }
   .top .wide { display: inline; }
-  .sky { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 40px; padding-top: 56px; }
+  .sky { display: grid; grid-template-columns: 1.35fr 1fr; align-items: end; gap: 40px; padding-top: calc(34px + 22px * var(--holiday)); }
   .sky h1 { font-size: clamp(3.1rem, 5.1vw, 4.4rem); }
   .sky .cta { display: flex; gap: 12px; margin: 26px 0 34px; }
   .sign { width: 100%; max-width: 500px; margin: 0 0 0 auto; }
@@ -343,7 +346,7 @@ a { color: inherit; }
 /* A challenge: you have stepped inside the open window */
 .challenge { --sky-ink: #141414; --wall-ink: #141414; --wall-soft: #545454; background: #fff; color: #141414; }
 .lit { background: var(--lit); color: #141414; border-bottom: 8px solid #141414; }
-.intro { max-width: 1240px; margin: auto; padding: 50px var(--gutter) 26px; }
+.intro { max-width: 1240px; margin: auto; padding: calc(22px + 28px * var(--holiday)) var(--gutter) 26px; }
 .intro .which { font-weight: 700; }
 .intro h1 { font-size: clamp(2.9rem, 14vw, 5.6rem); font-weight: 900; line-height: .88; letter-spacing: -0.025em; margin: 6px 0 20px; }
 .intro .when { line-height: 1.25; }
@@ -403,7 +406,7 @@ legend { padding: 0; margin-bottom: 8px; font-weight: 750; }
   .list-page h1, .list-page .lead { margin-inline: 0; }
   .next { margin: 0; align-content: center; }
   .door h1 { font-size: 3.2rem; }
-  .intro { padding: 58px var(--gutter) 38px; }
+  .intro { padding: calc(26px + 32px * var(--holiday)) var(--gutter) 38px; }
   .work { grid-template-columns: 1.15fr 1fr; gap: 80px; padding-block: 48px 80px; align-items: start; }
   .entry { position: sticky; top: 24px; }
 }

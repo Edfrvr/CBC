@@ -30,6 +30,11 @@ function tick() {
   document.querySelectorAll("[data-left]").forEach(e => { e.textContent = timeLeft(Date.parse(today.closes) - t); });
   document.querySelectorAll("[data-closes]").forEach(e => { e.textContent = `${closesOn(t)}, 23:59 GMT`; });
 }
+// ?holiday=off previews the site without the garland. The real switch is --holiday in site.css.
+if (new URLSearchParams(location.search).get("holiday") === "off") {
+  document.documentElement.style.setProperty("--holiday", "0");
+}
+
 tick();
 setInterval(tick, 15e3);
 
