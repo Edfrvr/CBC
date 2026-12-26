@@ -15,9 +15,9 @@ Add `?sky=day` or `?sky=night` to any address to preview the daytime or evening 
 
 ## Holiday switch
 
-To take the garland down after the holidays, change `--holiday: 1` to `--holiday: 0` at the top of `assets/site.css`. The spacing closes up by itself. Add `?holiday=off` to any address to preview it.
+To take the garland and the falling sprinkles down after the holidays, change `--holiday: 1` to `--holiday: 0` at the top of `assets/site.css`. The spacing closes up by itself. Add `?holiday=off` to any address to preview it.
 
-The garland is `assets/garland.svg` (palm fronds, stars, baubles and lights) with `garland-glow.svg` twinkling over it.
+The garland is `assets/garland.svg` (palm fronds, stars, baubles and lights) with `garland-glow.svg` twinkling over it. The sprinkles on the home page use [canvas-confetti](https://github.com/catdad/canvas-confetti) (ISC licence), kept in `assets/confetti.js`.
 
 ## Notes
 

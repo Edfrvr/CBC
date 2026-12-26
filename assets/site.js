@@ -154,3 +154,50 @@ document.querySelectorAll("[data-cheer]").forEach(b => b.addEventListener("click
   b.setAttribute("aria-pressed", on);
   b.textContent = on ? "Cheered" : "Cheer";
 }));
+
+// Christmas sprinkles on the home page, using canvas-confetti's snow recipe with Christmas shapes.
+// They fall for 15 seconds when the page opens and again at the footer, so the middle stays easy to read.
+// --holiday: 0 in site.css turns them off, and they never run for people who ask for less motion.
+const footer = document.querySelector("footer");
+if (document.querySelector(".sky") && footer
+  && getComputedStyle(document.documentElement).getPropertyValue("--holiday").trim() === "1"
+  && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const script = document.createElement("script");
+  script.src = "/assets/confetti.js";
+  script.onload = () => {
+    if (!window.OffscreenCanvas) return; // Older browsers can't draw the shapes.
+    const canvas = document.createElement("canvas");
+    canvas.className = "sprinkles";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.append(canvas);
+    const density = Math.min(devicePixelRatio || 1, 2);
+    const fit = () => { canvas.width = innerWidth * density; canvas.height = innerHeight * density; };
+    fit();
+    addEventListener("resize", fit);
+    const drop = confetti.create(canvas);
+    const random = (min, max) => Math.random() * (max - min) + min;
+    const size = 2.8 * density;
+    const shapes = ["❄️", "🎄", "⭐", "🎁", "🔔"].map(text => confetti.shapeFromText({ text, scalar: size }));
+    const gap = innerWidth < 700 ? 260 : 120;
+    let until = 0, last = 0, falling = false;
+    const frame = now => {
+      if (now - last > gap) {
+        last = now;
+        drop({
+          particleCount: 1, startVelocity: 0, ticks: 700, shapes, flat: true,
+          origin: { x: Math.random(), y: random(-0.1, 0.1) },
+          gravity: random(0.4, 0.6) * density, drift: random(-0.4, 0.4) * density, scalar: random(0.6, 1) * size
+        });
+      }
+      falling = now < until;
+      if (falling) requestAnimationFrame(frame);
+    };
+    const sprinkle = () => {
+      until = performance.now() + 15000;
+      if (!falling) { falling = true; requestAnimationFrame(frame); }
+    };
+    sprinkle();
+    new IntersectionObserver(([x]) => x.isIntersecting && sprinkle()).observe(footer);
+  };
+  document.head.append(script);
+}
