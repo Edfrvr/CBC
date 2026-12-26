@@ -1,0 +1,15 @@
+# CBC Holiday Challenge, redesigned
+
+A redesign prototype for the Claude Builders Club Holiday Challenge at the University of Ghana. Plain HTML, CSS and JavaScript, with no build step and no backend: nothing typed into the forms is sent anywhere.
+
+- `index.html`: home. A hall with six shuttered windows, one per challenge. Today's is open.
+- `sign-up.html`, `sign-in.html`: join and sign in.
+- `challenges/1.html`: the brief and the entry form.
+- `challenges.html`, `rankings.html`, `community.html`: the list, the leaderboard and shared entries. Rankings can be previewed with labelled sample scores.
+- `assets/site.js`: countdown, forms and rankings.
+
+Add `?sky=day` or `?sky=night` to any address to preview the daytime or after-dark look. Otherwise it follows the time in Ghana.
+
+After challenge 1 closes, the countdown stays on 27 December so the page still shows a live day.
+
+The typeface is Afacad Flux, under the SIL Open Font License (`assets/afacad-flux-LICENSE.txt`).

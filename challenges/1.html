@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Challenge 1: Make It Fit</title>
+<meta name="description" content="Redesign the CBC Holiday Challenge site. Read the brief and submit your entry.">
+<meta name="theme-color" content="#a9d3ea">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="challenge">
+<div class="lit">
+<header class="top app">
+  <a class="brand" href="/">Claude Builders Club</a>
+  <nav aria-label="Main">
+    <a href="/challenges" aria-current="page">Challenges</a>
+    <a href="/rankings">Rankings</a>
+    <a href="/community">Community</a>
+  </nav>
+</header>
+  <div class="intro">
+    <p class="which">Challenge 1, Design</p>
+    <h1>Make It Fit</h1>
+    <p class="when"><span class="left" data-left>Open now</span> <span data-closes>Closes Sunday 27 December, 23:59 GMT</span><span class="results">Results Monday 28 December, 23:59 GMT</span></p>
+  </div>
+</div>
+<main class="work">
+  <article class="brief">
+    <h2>What to do</h2>
+    <p class="big">Redesign the CBC Holiday Challenge site so it fits the people it was made for: University of Ghana students, mostly on their phones, often in a hurry.</p>
+    <ul class="list">
+      <li>Start with the home page.</li>
+      <li>Want to go further? Redesign any other page: sign in, the challenges list, a challenge, the rankings or the community page.</li>
+      <li>Keep the spirit, flip it completely, or start from a blank page. There are no rules on style.</li>
+      <li>Use Claude however you like: to explore directions, critique your drafts, or write the code.</li>
+    </ul>
+    <h2>Keep asking</h2>
+    <dl>
+      <div><dt>Who is this for?</dt><dd>Students, on phones, between other things.</dd></div>
+      <div><dt>What must it do?</dt><dd>Join, sign in, find today’s challenge, submit, check the rankings.</dd></div>
+      <div><dt>How should it feel?</dt><dd>Think of opening it at 9am on a holiday morning.</dd></div>
+    </dl>
+    <h2>What the executives look for</h2>
+    <dl>
+      <div><dt>Fit</dt><dd>Does your design serve its audience and its purpose?</dd></div>
+      <div><dt>Clarity</dt><dd>Can someone find Join, today’s challenge and the submit button instantly?</dd></div>
+      <div><dt>Craft</dt><dd>Layout, type, colour and the small details.</dd></div>
+      <div><dt>Reasoning</dt><dd>You can explain why you made the choices you made.</dd></div>
+    </dl>
+  </article>
+
+  <section class="entry" id="submit" aria-labelledby="entry-title">
+    <h2 id="entry-title" tabindex="-1">Your entry</h2>
+    <form class="form" data-entry novalidate>
+      <p class="hint">Add a file, a link, or both.</p>
+      <div class="field">
+        <span class="label" id="file-label">File</span>
+        <label class="drop"><input id="file" type="file" accept=".pdf,.docx,.pptx,.png,.jpg,.jpeg,.webp" aria-labelledby="file-label"><img alt="" hidden><span data-file>Choose a file</span></label>
+        <p class="hint">PNG, JPG, WEBP, PDF, DOCX or PPTX, up to 10 MB. Showing more than one page? Put them in one image or PDF.</p>
+      </div>
+      <div class="field"><label for="link">Link</label><input id="link" type="url" inputmode="url" autocapitalize="none" placeholder="https://"></div>
+      <div class="field">
+        <label for="about">Description</label>
+        <ol class="hint asks" id="asks"><li>Who you designed for, and what you changed.</li><li>Your biggest design decision, and why.</li><li>How you used Claude.</li></ol>
+        <textarea id="about" rows="7" maxlength="1000" aria-describedby="asks count"></textarea>
+        <p class="hint" id="count">1000 characters left</p>
+      </div>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn" type="submit">Submit entry</button>
+      <p class="hint">You can edit it as often as you like until the deadline.</p>
+    </form>
+    <div class="done" hidden>
+      <p class="big">Your entry is in.</p>
+      <p>You can change it any time before it closes.</p>
+      <button class="btn plain" type="button" data-edit>Edit entry</button>
+      <form class="form reflect" data-reflect>
+        <h3>Quick reflection</h3>
+        <p class="hint">Helps the leads tune the next challenges. Only leads see this, and it doesn’t affect your score.</p>
+        <fieldset><legend>How difficult was it?</legend><div class="picks five"><label><input type="radio" name="hard"><span>1</span></label><label><input type="radio" name="hard"><span>2</span></label><label><input type="radio" name="hard"><span>3</span></label><label><input type="radio" name="hard"><span>4</span></label><label><input type="radio" name="hard"><span>5</span></label></div><p class="hint ends"><span>Very easy</span><span>Very hard</span></p></fieldset>
+        <fieldset><legend>How long did it take you?</legend><div class="picks"><label><input type="radio" name="long"><span>Under 1 hour</span></label><label><input type="radio" name="long"><span>1–2 hours</span></label><label><input type="radio" name="long"><span>2–4 hours</span></label><label><input type="radio" name="long"><span>4–8 hours</span></label><label><input type="radio" name="long"><span>Over 8 hours</span></label></div></fieldset>
+        <div class="field"><label for="stuck">What did you find hard?</label><textarea id="stuck" rows="3"></textarea></div>
+        <div class="field"><label for="else">Anything else you’d like to tell us? (optional)</label><textarea id="else" rows="3"></textarea></div>
+        <button class="btn" type="submit">Send reflection</button>
+      </form>
+      <p class="thanks" role="status" hidden>Thanks. The leads will read it.</p>
+    </div>
+  </section>
+</main>
+<div class="dock one"><a class="btn" href="#submit">Submit your entry</a></div>
+</body>
+</html>

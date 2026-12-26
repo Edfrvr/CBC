@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rankings, CBC Holiday Challenge</title>
+<meta name="description" content="The overall leaderboard for the CBC Holiday Challenge.">
+<meta name="theme-color" content="#a9d3ea">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="inner">
+<header class="top app">
+  <a class="brand" href="/">Claude Builders Club</a>
+  <nav aria-label="Main">
+    <a href="/challenges">Challenges</a>
+    <a href="/rankings" aria-current="page">Rankings</a>
+    <a href="/community">Community</a>
+  </nav>
+</header>
+<div class="roof" aria-hidden="true"></div>
+<main class="wall">
+  <div class="sheet">
+    <h1>Rankings</h1>
+    <p class="lead">Your scores from all six challenges added up, out of 60.</p>
+    <div data-empty>
+      <p class="big">No results yet. The first scores come out on Monday 28 December, 23:59 GMT.</p>
+      <p class="row"><a class="btn" href="/challenges/1">Enter challenge 1</a> <button class="btn plain" type="button" data-sample>Preview with sample scores</button></p>
+    </div>
+    <div data-board hidden>
+      <p class="hint">Sample scores, to show how the page looks once results are out. <button type="button" class="link" data-sample>Hide them</button></p>
+      <ol class="board"></ol>
+    </div>
+    <p class="hint rule">Ties go to whoever entered more challenges, then to the best single score.</p>
+  </div>
+</main>
+<div class="lawn small">
+    <footer>
+      <ul>
+        <li><a href="/challenges">Challenges</a></li>
+        <li><a href="/rankings">Rankings</a></li>
+        <li><a href="/community">Community</a></li>
+      </ul>
+      <p>Claude Builders Club, University of Ghana. All times are GMT. This is a redesign prototype, so nothing you type here is sent anywhere.</p>
+    </footer>
+</div>
+</body>
+</html>

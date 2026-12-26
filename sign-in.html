@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in to the CBC Holiday Challenge</title>
+<meta name="description" content="Sign in to submit your entry and follow the rankings.">
+<meta name="theme-color" content="#a9d3ea">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="auth">
+<header class="top">
+  <a class="brand" href="/">Claude Builders Club</a>
+  <nav aria-label="Main">
+    <a class="wide" href="/challenges">Challenges</a>
+    <a href="/rankings">Rankings</a>
+    <a class="wide" href="/community">Community</a>
+  </nav>
+</header>
+<div class="roof" aria-hidden="true"></div>
+<main class="wall">
+  <div class="door">
+    <h1>Welcome back</h1>
+    <p class="lead">Sign in and go straight to today’s challenge.</p>
+    <form class="form" data-enter autocomplete="off">
+      <div class="field"><label for="email">Email</label><input id="email" type="email" inputmode="email" autocapitalize="none" required></div>
+      <div class="field"><label for="password">Password</label>
+        <div class="reveal"><input id="password" type="password" minlength="8" required><button type="button" data-reveal aria-controls="password" aria-pressed="false">Show</button></div></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="hint">This is a prototype. Type anything: nothing is sent anywhere.</p>
+    </form>
+    <p class="alt">New here? <a href="/sign-up">Join the challenge</a></p>
+  </div>
+</main>
+</body>
+</html>
