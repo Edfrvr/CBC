@@ -12,6 +12,8 @@ Pages are white, with black type and line work. Claude orange (`#d97757`) is for
 
 Add `?sky=day` or `?sky=night` to any address to preview the daytime or evening look. In the evening the open window glows. Without it, the page follows the time in Ghana.
 
+The holiday garland under the top bar is `assets/garland.svg` (palm fronds, stars, baubles and lights) with `garland-glow.svg` twinkling over it.
+
 After challenge 1 closes, the countdown stays on 27 December so the page still shows a live day.
 
 The typeface is Afacad Flux, under the SIL Open Font License (`assets/afacad-flux-LICENSE.txt`).
