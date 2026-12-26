@@ -8,7 +8,7 @@ A redesign prototype for the Claude Builders Club Holiday Challenge at the Unive
 - `challenges.html`, `rankings.html`, `community.html`: the list, the leaderboard and shared entries. Sample scores and example entries are labelled as such.
 - `assets/site.js`: countdown, forms and rankings.
 
-Pages are white, with black type and line work and one colour, Claude orange (`#d97757`). Orange only ever means "open now".
+Pages are white, with black type and line work. Claude orange (`#d97757`) is for the CBC sign and whatever is open now. The UG balloon is University of Ghana blue and gold.
 
 Add `?sky=day` or `?sky=night` to any address to preview the daytime or evening look. In the evening the open window glows. Without it, the page follows the time in Ghana.
 

@@ -1,5 +1,6 @@
 /* CBC Holiday Challenge.
-   White pages, black lines and one colour. The colour, Claude orange, means "open now". Nothing else uses it. */
+   White pages and black lines. Claude orange is for the CBC sign and whatever is open now.
+   The balloon wears University of Ghana blue and gold. */
 @font-face {
   font-family: "Afacad Flux";
   src: url("/assets/afacad-flux.woff2") format("woff2");
@@ -24,10 +25,10 @@
   --dado: #141414;
   --lawn: #ffffff;
   --lawn-ink: #141414;
-  --sign: #ffffff;
+  --sign: #d97757;
   --sign-edge: #141414;
-  --balloon: #141414;
-  --balloon-ink: #ffffff;
+  --balloon: #15295f;
+  --balloon-ink: #d8bf6a;
   --shadow: rgb(20 20 20 / 0.16);
   --palm: 0.08;
   --gutter: 20px;
@@ -93,6 +94,31 @@ a { color: inherit; }
 .sign text { font: 1000 150px "Afacad Flux", sans-serif; }
 .sign .ug { font-size: 31px; font-weight: 850; }
 .balloon { transform-origin: 22px 122px; animation: sway 7s ease-in-out infinite alternate; }
+/* A full turn, one after the other, then a rest. Drawn as a narrowing width so it works in every browser. */
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 6s 1.3s linear infinite; }
+.letters .spin:nth-child(1) { animation-delay: 1.5s; }
+.letters .spin:nth-child(2) { animation-delay: 1.7s; }
+.letters .spin:nth-child(3) { animation-delay: 1.9s; }
+@keyframes spin {
+  0.0% { transform: scaleX(1.00); }
+  1.38% { transform: scaleX(0.92); }
+  2.75% { transform: scaleX(0.71); }
+  4.12% { transform: scaleX(0.38); }
+  5.5% { transform: scaleX(0.05); }
+  6.88% { transform: scaleX(0.38); }
+  8.25% { transform: scaleX(0.71); }
+  9.62% { transform: scaleX(0.92); }
+  11.0% { transform: scaleX(1.00); }
+  12.38% { transform: scaleX(0.92); }
+  13.75% { transform: scaleX(0.71); }
+  15.12% { transform: scaleX(0.38); }
+  16.5% { transform: scaleX(0.05); }
+  17.88% { transform: scaleX(0.38); }
+  19.25% { transform: scaleX(0.71); }
+  20.62% { transform: scaleX(0.92); }
+  22.0% { transform: scaleX(1.00); }
+  100% { transform: scaleX(1); }
+}
 @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(3deg); } }
 
 /* Hall */
