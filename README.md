@@ -1,4 +1,4 @@
-# CBC Holiday Challenge, redesigned
+# CBC UG Holiday Challenge, redesigned
 
 A redesign prototype for the Claude Builders Club Holiday Challenge at the University of Ghana. Plain HTML, CSS and JavaScript, with no build step and no backend: nothing typed into the forms is sent anywhere.
 
